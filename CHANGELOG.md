@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-31
+
 ### Added
 
 - New "false candor" detection category: honesty-signaling frames such as
@@ -20,6 +22,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   key). The category targets the honesty *frame* only, not honest content,
   and deliberately excludes bare adverbs ("genuinely", "truly", "frankly")
   to avoid false positives.
+
+### Changed
+
+- The `voice-*` command-line tools moved from `bin/` to `scripts/`, because
+  claude.ai refuses plugins that have files in `bin/`. Claude Code no longer
+  adds the tools to `PATH`, so run them by path, for example
+  `scripts/voice-session list`.
+
+### Fixed
+
+- `/human-voice:voice-profiles` now runs its tool by the plugin's absolute
+  path. The earlier relative path failed when the current folder was not the
+  plugin root.
 
 ## [0.8.3] - 2026-04-22
 

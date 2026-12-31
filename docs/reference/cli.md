@@ -9,9 +9,9 @@ All CLI commands output JSON to stdout. Errors are written to stderr as JSON obj
 
 Session data is stored under `~/.human-voice/sessions/{session_id}/`.
 
-## bin/ Executables
+## scripts/ Executables
 
-Each executable is a thin bash wrapper that delegates to a Python module via the project virtualenv (`.venv/bin/python3`), falling back to system `python3`.
+Run each executable by its path from the plugin root, for example `scripts/voice-session list`. Each one is a thin bash wrapper that delegates to a Python module via the project virtualenv (`.venv/bin/python3`), falling back to system `python3`.
 
 ---
 
@@ -36,17 +36,17 @@ All subcommands return JSON. `create`, `load`, `pause`, and `resume` return the 
 #### Example
 
 ```bash
-voice-session create
+scripts/voice-session create
 # {"session_id": "a1b2c3d4-...", "state": "init", ...}
 
-voice-session load a1b2c3d4-e5f6-7890-abcd-ef1234567890
+scripts/voice-session load a1b2c3d4-e5f6-7890-abcd-ef1234567890
 # {"session_id": "a1b2c3d4-...", "state": "in_progress", ...}
 
-voice-session list
+scripts/voice-session list
 # [{"id": "a1b2c3d4-...", "state": "paused", ...}, ...]
 
-voice-session pause a1b2c3d4-e5f6-7890-abcd-ef1234567890
-voice-session resume a1b2c3d4-e5f6-7890-abcd-ef1234567890
+scripts/voice-session pause a1b2c3d4-e5f6-7890-abcd-ef1234567890
+scripts/voice-session resume a1b2c3d4-e5f6-7890-abcd-ef1234567890
 ```
 
 ---
@@ -74,12 +74,12 @@ Interview routing evaluator. Delegates to `lib.branching`.
 #### Example
 
 ```bash
-voice-branching evaluate-route \
+scripts/voice-branching evaluate-route \
   --responses '{"M01-Q05": "business", "M01-Q10": 5}'
 
-voice-branching module-sequence --writer-type business_professional
+scripts/voice-branching module-sequence --writer-type business_professional
 
-voice-branching check-triggers \
+scripts/voice-branching check-triggers \
   --module M03 \
   --state ~/.human-voice/sessions/abc123/state.json \
   --responses ~/.human-voice/sessions/abc123/responses.jsonl
@@ -115,11 +115,11 @@ Question sequencing engine. Delegates to `lib.sequencer`.
 #### Example
 
 ```bash
-voice-sequencer next-question \
+scripts/voice-sequencer next-question \
   --state ~/.human-voice/sessions/abc123/state.json \
   --responses ~/.human-voice/sessions/abc123/responses.jsonl
 
-voice-sequencer active-modules --writer-type academic_technical
+scripts/voice-sequencer active-modules --writer-type academic_technical
 ```
 
 ---
@@ -160,12 +160,12 @@ Satisficing and quality detection. Delegates to `lib.quality`.
 #### Example
 
 ```bash
-voice-quality check-response \
+scripts/voice-quality check-response \
   --response '{"value": 3, "duration_ms": 800, "question_type": "likert_scale"}' \
   --recent '[...]' \
   --question '{"estimated_seconds": 15}'
 
-voice-quality check-session \
+scripts/voice-quality check-session \
   --session-dir ~/.human-voice/sessions/a1b2c3d4/
 ```
 
@@ -195,11 +195,11 @@ Each analysis produces a JSON file conforming to `writing-analysis.schema.json`.
 #### Example
 
 ```bash
-voice-nlp analyze \
+scripts/voice-nlp analyze \
   --input ~/.human-voice/sessions/abc123/writing-samples/sample-01.json \
   --output analysis.json
 
-voice-nlp analyze-session \
+scripts/voice-nlp analyze-session \
   --session-dir ~/.human-voice/sessions/abc123/
 ```
 
@@ -262,7 +262,7 @@ Writes results to `{session-dir}/scores/self-report.json` containing:
 #### Example
 
 ```bash
-voice-scoring score \
+scripts/voice-scoring score \
   --session-dir ~/.human-voice/sessions/a1b2c3d4/
 ```
 
@@ -289,15 +289,15 @@ Profile registry management. Delegates to `lib.profile_registry`.
 #### Example
 
 ```bash
-voice-profiles list
+scripts/voice-profiles list
 #  * robert-allen         interview    personal, default
 #    zircote-brand        designed     corporate, brand
 
-voice-profiles activate zircote-brand
-voice-profiles install robert-allen zircote-brand --to-repo ../my-repo --default robert-allen
-voice-profiles set-override "/Users/me/Projects/novel/*" narrator-formal
-voice-profiles remove-override "/Users/me/Projects/novel/*"
-voice-profiles migrate
+scripts/voice-profiles activate zircote-brand
+scripts/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo --default robert-allen
+scripts/voice-profiles set-override "/Users/me/Projects/novel/*" narrator-formal
+scripts/voice-profiles remove-override "/Users/me/Projects/novel/*"
+scripts/voice-profiles migrate
 ```
 
 ---

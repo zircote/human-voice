@@ -36,7 +36,7 @@ commands/*.md                     # Slash commands
 agents/*.md                       # Subagents (interview, synthesizer, reviewer)
 hooks/hooks.json                  # SessionStart hook for observer protocol
 templates/observer-protocol.md    # Observer protocol template
-bin/                              # CLI tools (voice-session, voice-scoring, etc.)
+scripts/                          # CLI tools (voice-session, voice-scoring, etc.)
 question-bank/                    # Interview modules, schemas, scoring config
 scoring/src/voice_scoring/       # Self-report scoring engine
 nlp/src/voice_nlp/               # NLP stylometric analysis pipeline
