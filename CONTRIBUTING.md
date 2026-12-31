@@ -45,7 +45,7 @@ node skills/human-voice/scripts/validate-character-restrictions.js docs/
 | `commands/` | Slash command definitions |
 | `agents/` | Agent configurations (interview, synthesizer, reviewer) |
 | `hooks/` | Plugin hooks (SessionStart observer) |
-| `bin/` | CLI tools (voice-session, voice-scoring, etc.) |
+| `scripts/` | CLI tools (voice-session, voice-scoring, etc.) |
 | `question-bank/` | Interview modules, schemas, scoring config |
 | `scoring/src/voice_scoring/` | Self-report scoring engine |
 | `nlp/src/voice_nlp/` | NLP stylometric analysis pipeline |
@@ -145,7 +145,7 @@ python3 -m spacy download en_core_web_sm
 Run NLP analysis on a session:
 
 ```bash
-voice-nlp analyze-session --session-dir ${CLAUDE_PLUGIN_DATA}/sessions/{id}/
+scripts/voice-nlp analyze-session --session-dir ${CLAUDE_PLUGIN_DATA}/sessions/{id}/
 ```
 
 Analysis output files are written as `*.analysis.json` alongside the source writing samples.

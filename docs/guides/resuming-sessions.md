@@ -12,10 +12,10 @@ diataxis_goal: "Pause and resume a voice elicitation interview session"
 
 ## Check session state
 
-3. Run `voice-session list` to view all sessions. The output includes status, question count and last updated timestamp for each session.
+3. Run `scripts/voice-session list` to view all sessions. The output includes status, question count and last updated timestamp for each session.
 
 ```bash
-voice-session list
+scripts/voice-session list
 ```
 
 4. Locate the paused session in the output. Confirm its status shows `paused`.

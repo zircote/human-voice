@@ -125,6 +125,7 @@ The `voice-reviewer` agent triggers:
 
 - **Buzzwords**: delve, realm, pivotal, harness, revolutionize, seamlessly
 - **Hedging**: "it's worth noting", "generally speaking", "arguably"
+- **False candor**: "to be honest", "in all honesty", "to be transparent", "truth be told"
 - **Filler**: "in order to", "due to the fact", "at this point in time"
 
 ### Tier 3: Structural Patterns
@@ -196,6 +197,8 @@ Voice is an experimental voice elicitation system that captures a writer's voice
 > **Status**: The scoring pipeline produces numeric dimension scores but these scores have not been validated against external psychometric instruments. The NLP analysis uses standard stylometric measures (type-token ratio, Flesch-Kincaid, hedge density, etc.) but the mapping from NLP metrics to voice dimensions is hand-authored and unvalidated. The question bank is based on published findings in voice elicitation research but the specific item-to-dimension mappings are untested for reliability (Cronbach alpha) across a population. This is a functional prototype, not a finished measurement tool.
 
 ### CLI Tools
+
+These tools are in `scripts/`. Run them by path, for example `scripts/voice-session list`.
 
 | Tool | Purpose |
 |------|---------|

@@ -107,19 +107,19 @@ Every session scored with the default configuration produces a profile with 100%
 
 ```bash
 # 1. Create a session (default storage)
-bin/voice-session create
+scripts/voice-session create
 
 # 2. Record responses through interview conductor (any responses)
 
 # 3. Attempt scoring
-bin/voice-scoring score --session-dir ~/.human-voice/sessions/{session_id}
+scripts/voice-scoring score --session-dir ~/.human-voice/sessions/{session_id}
 # ERROR: required metadata file 'dimension-item-mapping.json' not found.
 
 # 4. Symlink metadata workaround
 ln -s /path/to/plugin/question-bank ~/.human-voice/sessions/question-bank
 
 # 5. Re-run scoring
-bin/voice-scoring score --session-dir ~/.human-voice/sessions/{session_id}
+scripts/voice-scoring score --session-dir ~/.human-voice/sessions/{session_id}
 # Scores written, but all dimensions are null
 ```
 

@@ -5,6 +5,37 @@ All notable changes to the Human Voice plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.9.0] - 2026-12-31
+
+### Added
+
+- New "false candor" detection category: honesty-signaling frames such as
+  "to be honest", "in all honesty", "to be transparent", and "truth be told".
+  Announcing your own honesty implies you were not honest before it, so the
+  reviewer now flags these frames and the generation constraints forbid them.
+  Added to the language-patterns reference, the human-voice SKILL, the
+  voice-reviewer agent (Claude and Copilot variants), the Copilot install
+  generator, the config schema description, the detection guide, and the
+  README. Folded under the existing `hedging` detection flag (no new config
+  key). The category targets the honesty *frame* only, not honest content,
+  and deliberately excludes bare adverbs ("genuinely", "truly", "frankly")
+  to avoid false positives.
+
+### Changed
+
+- The `voice-*` command-line tools moved from `bin/` to `scripts/`, because
+  claude.ai refuses plugins that have files in `bin/`. Claude Code no longer
+  adds the tools to `PATH`, so run them by path, for example
+  `scripts/voice-session list`.
+
+### Fixed
+
+- `/human-voice:voice-profiles` now runs its tool by the plugin's absolute
+  path. The earlier relative path failed when the current folder was not the
+  plugin root.
+
 ## [0.8.3] - 2026-04-22
 
 ### Changed
@@ -38,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **`/human-voice:voice-copilot-install` command** (CLI: `bin/voice-copilot-install`)
-  — installs one or more voice profiles into a target project's GitHub Copilot
+  installs one or more voice profiles into a target project's GitHub Copilot
   configuration. Writes the full surface so Copilot (code review, coding agent,
   Chat) applies the voice automatically:
   - `.github/copilot-instructions.md` (repo-wide, marker-idempotent)
@@ -57,7 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `CHANGELOG*`, `CONTRIBUTING*`, `**/*.{md,mdx}`)
 - Multi-profile install with `--profiles a,b --route 'GLOB=SLUG;...'` routing.
 - Idempotent merge semantics via `<!-- human-voice:start -->` /
-  `<!-- human-voice:end -->` markers — re-running never clobbers user content.
+  `<!-- human-voice:end -->` markers, so re-running never clobbers user content.
 - Profile redaction by default (drops `metadata`, `known_gaps`, trims
   `calibration` to summary) so public repos don't leak session notes. Pass
   `--no-redact` to opt out.
@@ -89,7 +120,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - Env-var based data-directory resolution. The short-lived `HUMAN_VOICE_DATA_DIR`
-  override (introduced in 0.6.0 but never released) is also removed — there is
+  override (introduced in 0.6.0 but never released) is also removed: there is
   no escape hatch by design.
 - `.human-voice-plugin` marker / stamping (no longer needed with a single
   fixed location).

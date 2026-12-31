@@ -25,7 +25,7 @@ Using the slash command:
 Using the bin executable:
 
 ```bash
-bin/voice-profiles list
+scripts/voice-profiles list
 ```
 
 Output:
@@ -49,7 +49,7 @@ Set a profile as active. This copies its `profile.json` and `voice-prompt.txt` t
 Or:
 
 ```bash
-bin/voice-profiles activate zircote-brand
+scripts/voice-profiles activate zircote-brand
 ```
 
 ## View profile details
@@ -75,7 +75,7 @@ The slash command prompts for confirmation before deleting.
 Change a profile's slug. This updates the registry, the profile directory, and any directory overrides that reference the old name.
 
 ```bash
-bin/voice-profiles rename old-name new-name
+scripts/voice-profiles rename old-name new-name
 ```
 
 Or:
@@ -91,7 +91,7 @@ Slug requirements: lowercase letters, numbers, and hyphens. Must be 2-48 charact
 Assign a profile to activate automatically when working in directories matching a glob pattern. This is useful when different repositories require different voices.
 
 ```bash
-bin/voice-profiles set-override "/Users/me/Projects/novel/*" narrator-formal
+scripts/voice-profiles set-override "/Users/me/Projects/novel/*" narrator-formal
 ```
 
 When you open a Claude Code session in a matching directory, the override profile activates automatically.
@@ -99,7 +99,7 @@ When you open a Claude Code session in a matching directory, the override profil
 To remove an override:
 
 ```bash
-bin/voice-profiles remove-override "/Users/me/Projects/novel/*"
+scripts/voice-profiles remove-override "/Users/me/Projects/novel/*"
 ```
 
 ## Export profiles to a repository
@@ -107,13 +107,13 @@ bin/voice-profiles remove-override "/Users/me/Projects/novel/*"
 Install one or more profiles into a repository for GitHub Copilot consumption. This writes a `.github/copilot-instructions.md` file with marker-delimited profile sections and routing logic.
 
 ```bash
-bin/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo --default robert-allen
+scripts/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo --default robert-allen
 ```
 
 For single-profile export:
 
 ```bash
-bin/voice-profiles export robert-allen --to-repo ../my-repo
+scripts/voice-profiles export robert-allen --to-repo ../my-repo
 ```
 
 See the [Copilot Integration guide](copilot-integration.md) for details on profile selection labels and CI validation.
@@ -123,7 +123,7 @@ See the [Copilot Integration guide](copilot-integration.md) for details on profi
 If you have an existing top-level `profile.json` from before the multi-profile system, migrate it into the registry:
 
 ```bash
-bin/voice-profiles migrate
+scripts/voice-profiles migrate
 ```
 
 This creates a named profile from the existing `profile.json`, derives a slug from the profile metadata, and registers it as the active profile. The original top-level files remain as copies of the active profile for backward compatibility.

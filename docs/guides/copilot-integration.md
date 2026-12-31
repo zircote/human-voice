@@ -10,8 +10,8 @@ This guide covers how to install voice profiles into a project so GitHub Copilot
 
 Two commands are available:
 
-- **`voice-copilot-install`** (recommended) — writes the full Copilot surface: `copilot-instructions.md`, path-scoped `instructions/*.instructions.md`, reusable `prompts/*.prompt.md`, custom `agents/*.agent.md`, root `AGENTS.md`, redacted profile artefacts under `.github/human-voice/`, and a PR review workflow. Idempotent.
-- **`voice-profiles install`** (minimal) — writes only a single `.github/copilot-instructions.md`. Retained for users who want the smallest footprint.
+- **`voice-copilot-install`** (recommended): writes the full Copilot surface: `copilot-instructions.md`, path-scoped `instructions/*.instructions.md`, reusable `prompts/*.prompt.md`, custom `agents/*.agent.md`, root `AGENTS.md`, redacted profile artefacts under `.github/human-voice/`, and a PR review workflow. Idempotent.
+- **`voice-profiles install`** (minimal): writes only a single `.github/copilot-instructions.md`. Retained for users who want the smallest footprint.
 
 ## Prerequisites
 
@@ -28,10 +28,10 @@ Run the slash command from the target project root, or invoke the CLI directly:
 ```
 
 ```bash
-bin/voice-copilot-install --target /path/to/repo
+scripts/voice-copilot-install --target /path/to/repo
 ```
 
-With no flags, this installs the currently-active profile into the cwd using merge mode. The command is idempotent — re-running replaces only the content between `<!-- human-voice:start -->` / `<!-- human-voice:end -->` markers; anything you added outside those markers is preserved.
+With no flags, this installs the currently-active profile into the cwd using merge mode. The command is idempotent: re-running replaces only the content between `<!-- human-voice:start -->` / `<!-- human-voice:end -->` markers; anything you added outside those markers is preserved.
 
 ### What it writes
 
@@ -41,8 +41,8 @@ With no flags, this installs the currently-active profile into the cwd using mer
 | `AGENTS.md` | Root-level instructions for Copilot coding agent. |
 | `.github/instructions/human-voice-<slug>.instructions.md` | Path-scoped rules; the `applyTo` frontmatter glob drives routing. |
 | `.github/prompts/voice-review.prompt.md` | `/voice-review` slash command in Copilot Chat. |
-| `.github/prompts/voice-fix.prompt.md` | `/voice-fix` — rewrite a selection in-voice. |
-| `.github/prompts/voice-draft.prompt.md` | `/voice-draft` — new content in-voice. |
+| `.github/prompts/voice-fix.prompt.md` | `/voice-fix`: rewrite a selection in-voice. |
+| `.github/prompts/voice-draft.prompt.md` | `/voice-draft`: new content in-voice. |
 | `.github/agents/human-voice-<slug>.agent.md` | Copilot custom agents (one per profile). |
 | `.github/human-voice/<slug>/profile.json` | Redacted profile (metadata and raw calibration stripped). |
 | `.github/human-voice/<slug>/voice-prompt.txt` | Compact voice rules. |
@@ -54,7 +54,7 @@ With no flags, this installs the currently-active profile into the cwd using mer
 Install multiple profiles and map globs to slugs via `--route`:
 
 ```bash
-bin/voice-copilot-install \
+scripts/voice-copilot-install \
   --profiles robert-allen,tech-authority \
   --default robert-allen \
   --route 'docs/**=tech-authority;**/*.md=robert-allen' \
@@ -70,16 +70,16 @@ By default, the installer redacts the embedded `profile.json`: it drops `metadat
 ### Dry run
 
 ```bash
-bin/voice-copilot-install --dry-run
+scripts/voice-copilot-install --dry-run
 ```
 
 Prints the list of files that would be written, with byte sizes. Touches nothing.
 
 ### Overwrite policies
 
-- `--overwrite merge` (default) — replace content between markers; preserve surrounding text.
-- `--overwrite force` — overwrite the entire target file.
-- `--overwrite error` — fail if any target exists.
+- `--overwrite merge` (default): replace content between markers; preserve surrounding text.
+- `--overwrite force`: overwrite the entire target file.
+- `--overwrite error`: fail if any target exists.
 
 Non-markered files (instructions, prompts, agents, workflow, embedded artefacts) are overwritten in `force` mode and skipped in `error` mode.
 
@@ -88,7 +88,7 @@ Non-markered files (instructions, prompts, agents, workflow, embedded artefacts)
 Use the original `voice-profiles install` command to export one or more profiles into a repository. This generates a single `.github/copilot-instructions.md` file containing all specified profiles with routing logic.
 
 ```bash
-bin/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo
+scripts/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo
 ```
 
 Or use the slash command:
@@ -113,7 +113,7 @@ If `copilot-instructions.md` already exists, the command replaces only the conte
 When installing multiple profiles, specify which one Copilot should use by default:
 
 ```bash
-bin/voice-profiles install robert-allen zircote-brand \
+scripts/voice-profiles install robert-allen zircote-brand \
   --to-repo ../my-repo \
   --default robert-allen
 ```
@@ -135,7 +135,7 @@ The generated `copilot-instructions.md` includes a routing table showing all ins
 Run the install command again with the same slugs. The marker-delimited section is replaced with the updated profiles. Non-voice content outside the markers is untouched.
 
 ```bash
-bin/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo
+scripts/voice-profiles install robert-allen zircote-brand --to-repo ../my-repo
 ```
 
 ## Automatic cleanup
