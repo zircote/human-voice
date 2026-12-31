@@ -265,7 +265,7 @@ Writer Type: business_professional (detected at M01)
 Progress:
   Questions answered:  32 / ~68
   Modules completed:   5 / 12  [SD, M01, M02, M03, M04]
-  Current module:      M05 — Vocabulary & Word Choice
+  Current module:      M05: Vocabulary & Word Choice
   Current question:    M05-A03
 
 Estimated Time Remaining: ~18 minutes
@@ -296,7 +296,7 @@ Session paused. Your progress has been saved.
 
 Session ID: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 Progress:   42 / ~68 questions answered
-Module:     M07 — Audience Adaptation
+Module:     M07: Audience Adaptation
 
 To resume later, run: /voice:resume
 ```
@@ -358,7 +358,7 @@ Humor & Wit                4.1         4.5     -0.4
 Persuasion Style           5.8         5.6      0.2
 Identity & Authenticity    7.0         7.3     -0.3
 
-* High calibration delta — self-perception diverges
+* High calibration delta: self-perception diverges
   from observed practice on this dimension.
 
 ── Calibration Summary ───────────────────────────
@@ -381,7 +381,7 @@ Blind spots: Vocabulary Complexity, Figurative Language
 
 Based on the calibration delta for Vocabulary Complexity,
 consider that your writing may use slightly less complex
-vocabulary than you believe. This is not a weakness — it
+vocabulary than you believe. This is not a weakness: it
 suggests strong audience awareness in practice.
 ```
 

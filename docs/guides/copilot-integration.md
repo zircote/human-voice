@@ -10,8 +10,8 @@ This guide covers how to install voice profiles into a project so GitHub Copilot
 
 Two commands are available:
 
-- **`voice-copilot-install`** (recommended) — writes the full Copilot surface: `copilot-instructions.md`, path-scoped `instructions/*.instructions.md`, reusable `prompts/*.prompt.md`, custom `agents/*.agent.md`, root `AGENTS.md`, redacted profile artefacts under `.github/human-voice/`, and a PR review workflow. Idempotent.
-- **`voice-profiles install`** (minimal) — writes only a single `.github/copilot-instructions.md`. Retained for users who want the smallest footprint.
+- **`voice-copilot-install`** (recommended): writes the full Copilot surface: `copilot-instructions.md`, path-scoped `instructions/*.instructions.md`, reusable `prompts/*.prompt.md`, custom `agents/*.agent.md`, root `AGENTS.md`, redacted profile artefacts under `.github/human-voice/`, and a PR review workflow. Idempotent.
+- **`voice-profiles install`** (minimal): writes only a single `.github/copilot-instructions.md`. Retained for users who want the smallest footprint.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ Run the slash command from the target project root, or invoke the CLI directly:
 scripts/voice-copilot-install --target /path/to/repo
 ```
 
-With no flags, this installs the currently-active profile into the cwd using merge mode. The command is idempotent — re-running replaces only the content between `<!-- human-voice:start -->` / `<!-- human-voice:end -->` markers; anything you added outside those markers is preserved.
+With no flags, this installs the currently-active profile into the cwd using merge mode. The command is idempotent: re-running replaces only the content between `<!-- human-voice:start -->` / `<!-- human-voice:end -->` markers; anything you added outside those markers is preserved.
 
 ### What it writes
 
@@ -41,8 +41,8 @@ With no flags, this installs the currently-active profile into the cwd using mer
 | `AGENTS.md` | Root-level instructions for Copilot coding agent. |
 | `.github/instructions/human-voice-<slug>.instructions.md` | Path-scoped rules; the `applyTo` frontmatter glob drives routing. |
 | `.github/prompts/voice-review.prompt.md` | `/voice-review` slash command in Copilot Chat. |
-| `.github/prompts/voice-fix.prompt.md` | `/voice-fix` — rewrite a selection in-voice. |
-| `.github/prompts/voice-draft.prompt.md` | `/voice-draft` — new content in-voice. |
+| `.github/prompts/voice-fix.prompt.md` | `/voice-fix`: rewrite a selection in-voice. |
+| `.github/prompts/voice-draft.prompt.md` | `/voice-draft`: new content in-voice. |
 | `.github/agents/human-voice-<slug>.agent.md` | Copilot custom agents (one per profile). |
 | `.github/human-voice/<slug>/profile.json` | Redacted profile (metadata and raw calibration stripped). |
 | `.github/human-voice/<slug>/voice-prompt.txt` | Compact voice rules. |
@@ -77,9 +77,9 @@ Prints the list of files that would be written, with byte sizes. Touches nothing
 
 ### Overwrite policies
 
-- `--overwrite merge` (default) — replace content between markers; preserve surrounding text.
-- `--overwrite force` — overwrite the entire target file.
-- `--overwrite error` — fail if any target exists.
+- `--overwrite merge` (default): replace content between markers; preserve surrounding text.
+- `--overwrite force`: overwrite the entire target file.
+- `--overwrite error`: fail if any target exists.
 
 Non-markered files (instructions, prompts, agents, workflow, embedded artefacts) are overwritten in `force` mode and skipped in `error` mode.
 

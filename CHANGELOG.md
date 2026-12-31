@@ -69,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **`/human-voice:voice-copilot-install` command** (CLI: `bin/voice-copilot-install`)
-  — installs one or more voice profiles into a target project's GitHub Copilot
+  installs one or more voice profiles into a target project's GitHub Copilot
   configuration. Writes the full surface so Copilot (code review, coding agent,
   Chat) applies the voice automatically:
   - `.github/copilot-instructions.md` (repo-wide, marker-idempotent)
@@ -88,7 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `CHANGELOG*`, `CONTRIBUTING*`, `**/*.{md,mdx}`)
 - Multi-profile install with `--profiles a,b --route 'GLOB=SLUG;...'` routing.
 - Idempotent merge semantics via `<!-- human-voice:start -->` /
-  `<!-- human-voice:end -->` markers — re-running never clobbers user content.
+  `<!-- human-voice:end -->` markers, so re-running never clobbers user content.
 - Profile redaction by default (drops `metadata`, `known_gaps`, trims
   `calibration` to summary) so public repos don't leak session notes. Pass
   `--no-redact` to opt out.
@@ -120,7 +120,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - Env-var based data-directory resolution. The short-lived `HUMAN_VOICE_DATA_DIR`
-  override (introduced in 0.6.0 but never released) is also removed — there is
+  override (introduced in 0.6.0 but never released) is also removed: there is
   no escape hatch by design.
 - `.human-voice-plugin` marker / stamping (no longer needed with a single
   fixed location).
