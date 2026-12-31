@@ -198,6 +198,8 @@ Voice is an experimental voice elicitation system that captures a writer's voice
 
 ### CLI Tools
 
+These tools are in `scripts/`. Run them by path, for example `scripts/voice-session list`.
+
 | Tool | Purpose |
 |------|---------|
 | `voice-session` | Session lifecycle: create, load, list, pause, resume |

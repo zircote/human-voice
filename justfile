@@ -81,7 +81,7 @@ bundle:
         commands/ \
         agents/ \
         hooks/ \
-        bin/ \
+        scripts/ \
         lib/ \
         question-bank/ \
         scoring/src/ scoring/pyproject.toml \

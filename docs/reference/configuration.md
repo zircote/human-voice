@@ -10,7 +10,7 @@ diataxis_describes: "Environment variables, CLI flags, directory layout, session
 | Variable | Purpose | Default |
 |---|---|---|
 | `VOICE_QUESTION_BANK` | Path to the question-bank directory containing scoring metadata and module definitions. Overrides automatic parent-walk discovery. The `--metadata-dir` CLI flag takes precedence over this variable. Legacy name `MIVOCA_QUESTION_BANK` is also accepted as a fallback. | _(none)_ |
-| `CLAUDE_PLUGIN_DATA` | **Ignored.** All data lives in `~/.human-voice` unconditionally. The plugin does not honour plugin-runtime data directories — intentional so users with multiple Claude accounts (differing `~/.claude*` configurations) share a single canonical profile store. | _(none)_ |
+| `CLAUDE_PLUGIN_DATA` | **Ignored.** All data lives in `~/.human-voice` unconditionally. The plugin does not honour plugin-runtime data directories. This is intentional, so users with multiple Claude accounts (differing `~/.claude*` configurations) share a single canonical profile store. | _(none)_ |
 
 ## CLI Flags
 

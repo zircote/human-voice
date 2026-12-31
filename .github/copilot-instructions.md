@@ -62,7 +62,7 @@ When generating or editing markdown content, documentation, blog posts, or any p
 skills/                       # Agent skills (human-voice, voice)
 commands/                     # Slash commands (voice-review, voice-fix, voice-setup, etc.)
 agents/                       # Subagents (interview-conductor, profile-synthesizer, voice-reviewer)
-bin/                          # CLI tools (voice-session, voice-scoring, voice-nlp, etc.)
+scripts/                      # CLI tools (voice-session, voice-scoring, voice-nlp, etc.)
 question-bank/                # Interview modules, schemas, scoring config
 scoring/                      # Self-report scoring engine
 nlp/                          # NLP stylometric analysis
